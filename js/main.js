@@ -1,5 +1,5 @@
-/* V2 — Magma Core: the page is a borehole; the rail counts depth 0 → 5 100 m */
-HV.ready(({ gsap, ScrollTrigger, ease, $$, data, reduce }) => {
+/* Magma Core: the page is a borehole; the rail counts depth 0 → 5 100 m */
+Site.ready(({ gsap, ScrollTrigger, ease, $$, data, reduce }) => {
   /* rail: whole-page progress as metres */
   const rail = document.querySelector('.ui-layer .rail');
   const fill = rail.querySelector('.rail__fill');
@@ -7,7 +7,7 @@ HV.ready(({ gsap, ScrollTrigger, ease, $$, data, reduce }) => {
   const read = rail.querySelector('.rail__read .d');
   ScrollTrigger.create({
     start: 0, end: 'max',
-    onUpdate: (s) => { const p = s.progress; fill.style.height = p * 100 + '%'; dot.style.top = p * 100 + '%'; read.textContent = HV.fmt(Math.round((p * 5100) / 10) * 10); },
+    onUpdate: (s) => { const p = s.progress; fill.style.height = p * 100 + '%'; dot.style.top = p * 100 + '%'; read.textContent = Site.fmt(Math.round((p * 5100) / 10) * 10); },
   });
 
   /* bar: active section label */
@@ -16,20 +16,20 @@ HV.ready(({ gsap, ScrollTrigger, ease, $$, data, reduce }) => {
     trigger: vp, start: 'top 50%', end: 'bottom 50%',
     onToggle: (s) => s.isActive && labels.forEach((l) => { const on = l.textContent.toLowerCase() === vp.dataset.sec; l.classList.toggle('mg', on); l.classList.toggle('ash', !on); }),
   }));
-  HV.linkNav('.ui-layer .bar__mid .mono, .menu__links li');
+  Site.linkNav('.ui-layer .bar__mid .mono, .menu__links li');
 
   /* reveals */
-  HV.lines('main .d-xl, main .d-l:not(.hero__l .d-l)');
-  HV.count('.stats2 .d, .impact__nums .d');
-  HV.parallax('.about__img img, .careers__l .img img');
-  HV.fadeUp('.acc, .stats2, .roles2, .impact__nums', { children: true, y: 30 });
+  Site.lines('main .d-xl, main .d-l:not(.hero__l .d-l)');
+  Site.count('.stats2 .d, .impact__nums .d');
+  Site.parallax('.about__img img, .careers__l .img img');
+  Site.fadeUp('.acc, .stats2, .roles2, .impact__nums', { children: true, y: 30 });
   if (!reduce) gsap.to('.hero .slot img', { scale: 1.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* hovers */
-  HV.flipHover('.btn');
-  HV.hover('.pcard');
-  HV.hover('.roles2 > div:not(.last)');
-  HV.hover('.menu__links li');
+  Site.flipHover('.btn');
+  Site.hover('.pcard');
+  Site.hover('.roles2 > div:not(.last)');
+  Site.hover('.menu__links li');
 
   /* accordion */
   const rows = $$('.acc__row');
@@ -75,9 +75,9 @@ HV.ready(({ gsap, ScrollTrigger, ease, $$, data, reduce }) => {
       tag.style.top = dy / 10 + '%';
       tag.style.transform = dy > 900 ? 'translate(calc(-100% - 1.2em), -160%)' : 'translate(1.2em, -50%)';
       num.textContent = shown;
-      const t = m > 5050 ? '400+' : Math.round(HV.interp(m, bounds, temps));
+      const t = m > 5050 ? '400+' : Math.round(Site.interp(m, bounds, temps));
       temp.textContent = t + ' °C';
-      tag.textContent = `${HV.fmt(shown)} m · ${t} °C`;
+      tag.textContent = `${Site.fmt(shown)} m · ${t} °C`;
       let i = 4;
       for (let k = 0; k < 5; k++) if (m < bounds[k + 1]) { i = k; break; }
       if (i !== active) {
@@ -87,7 +87,7 @@ HV.ready(({ gsap, ScrollTrigger, ease, $$, data, reduce }) => {
         desc.textContent = L[i].d;
       }
     };
-    HV.pin(sec, 4, update);
+    Site.pin(sec, 4, update);
     update(0);
   }
 
@@ -116,7 +116,7 @@ HV.ready(({ gsap, ScrollTrigger, ease, $$, data, reduce }) => {
   }
 
   /* menu: panel drops from the top */
-  HV.menu({
+  Site.menu({
     openers: '.ui-layer .bar__menu',
     closers: '.bar__menu',
     build: (layer) => gsap.timeline()
@@ -125,11 +125,11 @@ HV.ready(({ gsap, ScrollTrigger, ease, $$, data, reduce }) => {
   });
 
   /* loader → hero */
-  HV.loader(() => {
+  Site.loader(() => {
     if (reduce) return;
     gsap.from('.hero .slot', { clipPath: 'inset(100% 0 0 0 round 11em 11em 0 0)', duration: 1.4, ease });
     gsap.from('.hero__word span', { yPercent: 100, opacity: 0, duration: 1.1, stagger: 0.06, ease, delay: 0.2 });
-    HV.lines('.hero__l .d-l', { trigger: false, delay: 0.3 });
+    Site.lines('.hero__l .d-l', { trigger: false, delay: 0.3 });
     gsap.from('.hero__r, .hero__l .lbl', { opacity: 0, y: 20, duration: 0.9, ease, delay: 0.5 });
   });
 });
