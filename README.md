@@ -2,7 +2,7 @@
 
 Strona koncepcyjna fikcyjnej islandzkiej firmy geotermalnej: poszukiwania, odwierty do 5 km, elektrownie, ciepłownictwo. Strona jest odwiertem: po lewej szyna głębokości liczy metry od 0 do 5 100 m. Ciemna, kondensowana typografia (Big Shoulders Display, JetBrains Mono), akcent magmowy. Każda sekcja to jeden ekran albo zaplanowana wielokrotność (piny).
 
-- Na żywo (wersja z 26.10.2026, starsza niż ten folder): https://grzegczerw96.github.io/magma-core/
+- Na żywo: https://grzegczerw96.github.io/magma-core/
 - Figma: https://www.figma.com/design/c8YfwaN4nCzvFOPmeR1GgA/Magma-Core (strony: 00 · System, Magma Core, Design system, Fit tests)
 
 ## Uruchomienie
